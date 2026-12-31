@@ -24,14 +24,14 @@ export default function BrandFooter() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          
+
           {/* Col 1: Brand & Value Prop */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="flex items-center space-x-3">
-              <img 
-                src="/logo.png" 
-                alt="StrataMetriq Logo" 
-                className="w-9 h-9 rounded-xl shadow-glow-blue object-contain" 
+              <img
+                src="/logo.png"
+                alt="StrataMetriq Logo"
+                className="w-9 h-9 rounded-xl shadow-glow-blue object-contain"
               />
               <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                 StrataMetriq
@@ -71,7 +71,7 @@ export default function BrandFooter() {
               <a href="https://waniabid.gumroad.com/l/id-card-designer-pro" target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 hover:text-slate-900 dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-white transition-colors" title="Buy Commercial License on Gumroad">
                 <ShoppingCart className="w-4 h-4" />
               </a>
-              <a href="https://www.linkedin.com/in/aabid-hussain-56b1b2191/" target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 hover:text-slate-900 dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-white transition-colors" title="LinkedIn">
+              <a href="https://www.linkedin.com/in/aabid-hussain-wani-56b1b2191/" target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 hover:text-slate-900 dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-white transition-colors" title="LinkedIn">
                 <Linkedin className="w-4 h-4" />
               </a>
               <a href="https://marketplace.visualstudio.com/items?itemName=StrataMetriq.stratametriq-extension&ssr=false#review-details" target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 hover:text-slate-900 dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-white transition-colors" title="Review on VS Code Marketplace">
@@ -175,9 +175,9 @@ export default function BrandFooter() {
           <p>© {new Date().getFullYear()} StrataMetriq Inc. All rights reserved.</p>
           <div className="flex items-center space-x-2 mt-4 sm:mt-0">
             <span className="text-slate-500 dark:text-gray-500">Developed by</span>
-            <a 
-              href="https://www.linkedin.com/in/aabid-hussain-56b1b2191/" 
-              target="_blank" 
+            <a
+              href="https://www.linkedin.com/in/aabid-hussain-wani-56b1b2191/"
+              target="_blank"
               rel="noreferrer"
               className="group flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-electric-500/10 border border-electric-500/30 text-electric-400 hover:bg-electric-500/20 hover:border-electric-400 transition-all shadow-[0_0_10px_rgba(14,165,233,0.2)] hover:shadow-[0_0_15px_rgba(14,165,233,0.4)]"
             >
