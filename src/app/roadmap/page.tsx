@@ -1,16 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import { Rocket, Sparkles, Clock, CheckCircle2, Send, Layers, Cpu, ShieldAlert, ArrowRight } from "lucide-react";
+import React from "react";
+import { Rocket, Sparkles, Clock, CheckCircle2, Send, Layers, Cpu, ShieldAlert } from "lucide-react";
 
 export default function BrandRoadmapPage() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
   const timelineMilestones = [
     {
-      quarter: "Q3 2026",
+      quarter: "Q1 2027",
       title: "StrataMetriq Form Builder & Governance Gateway",
       description: "Turnkey multi-step enterprise form studio (`<StrataFormManager />`) with built-in high-throughput API rate-limiting and field-level validation schemas.",
       badge: "Beta Invites Open",
@@ -18,7 +14,7 @@ export default function BrandRoadmapPage() {
       highlights: ["Drag & drop multi-page form builder", "OpenAPI spec automatic form generation", "Zero cloud exfiltration local validation"]
     },
     {
-      quarter: "Q4 2026",
+      quarter: "Q2 2027",
       title: "StrataMetriq OpenTelemetry Runtime Bridge (v2.0)",
       description: "Directly correlate static polyglot AST dependency nodes inside VS Code with live production request latency, traffic volume, and error heatmaps.",
       badge: "Alpha Active",
@@ -26,7 +22,7 @@ export default function BrandRoadmapPage() {
       highlights: ["Live production latency overlay in editor", "Automatic bottleneck detection", "OpenTelemetry collector integration"]
     },
     {
-      quarter: "Q1 2027",
+      quarter: "Q3 2027",
       title: "StrataMetriq AI SDK & Prompt Auditor",
       description: "Deterministic structured JSON guardrails and local safety checks preventing LLM hallucination and prompt injection before API dispatch.",
       badge: "Planned",
@@ -34,14 +30,6 @@ export default function BrandRoadmapPage() {
       highlights: ["Deterministic JSON schema enforcer", "Local token cost estimation", "Prompt injection attack vector audit"]
     }
   ];
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setSubmitted(true);
-      setEmail("");
-    }
-  };
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-obsidian py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">

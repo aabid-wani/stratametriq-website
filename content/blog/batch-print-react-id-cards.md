@@ -28,14 +28,16 @@ Here is how the workflow operates:
 
 ```tsx
 import { IdCardManager } from '@stratametriq/id-card-designer';
+import '@stratametriq/id-card-designer/dist/index.css';
 
-export default function HrPortal() {
+export default function HrPortal({ employees }) {
   return (
-    <div className="h-screen w-full">
-      <IdCardManager 
-        defaultTemplate="corporate-badge"
-        allowBatchExport={true}
-        onPdfGenerated={(blob) => console.log("PDF Ready!", blob)}
+    <div className="min-h-screen w-full">
+      <IdCardManager
+        sampleRecords={{ staff: employees }}
+        onSaveCategoryTemplate={(category, schema) => saveTemplate(category, schema)}
+        onBatchExportComplete={(category, records) => markPrinted(category, records)}
+        showFooter={false}
       />
     </div>
   );

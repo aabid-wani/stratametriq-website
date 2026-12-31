@@ -17,6 +17,7 @@ import {
   ArrowLeft
 } from "lucide-react";
 import { StratametriqProduct } from "@/config/products";
+import { resolveProductStats, useLiveProductStats } from "@/lib/useLiveProductStats";
 
 interface ProductHeroProps {
   product: StratametriqProduct;
@@ -24,6 +25,8 @@ interface ProductHeroProps {
 
 export default function ProductHero({ product }: ProductHeroProps) {
   const pathname = usePathname();
+  const liveStats = useLiveProductStats();
+  const { badge, downloadsCount } = resolveProductStats(product, liveStats);
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
@@ -68,17 +71,17 @@ export default function ProductHero({ product }: ProductHeroProps) {
                   {product.category}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 dark:bg-white/10 dark:text-white dark:border-glass">
-                  {product.badge}
+                  {badge}
                 </span>
                 <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${
                   product.status === "Live" ? "bg-neon-emerald/20 text-neon-emerald" : "bg-amber-500/20 text-amber-400"
                 }`}>
                   ● {product.status}
                 </span>
-                {product.downloadsCount && (
+                {downloadsCount && (
                   <span className="text-xs font-mono text-slate-500 dark:text-gray-400 flex items-center">
                     <Download className="w-3.5 h-3.5 mr-1 text-electric-600 dark:text-neon-cyan" />
-                    {product.downloadsCount} installations
+                    {downloadsCount} installations
                   </span>
                 )}
               </div>

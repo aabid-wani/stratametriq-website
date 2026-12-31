@@ -1,22 +1,18 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { 
   ShieldCheck, 
   Terminal, 
-  Sparkles, 
   ArrowRight, 
   Download, 
   Layers, 
-  Cpu, 
-  Lock, 
-  Zap, 
-  CheckCircle2,
-  Code2
+  Lock
 } from "lucide-react";
+import { useLiveProductStats } from "@/lib/useLiveProductStats";
 
 export default function BrandHero() {
+  const { totalDownloads } = useLiveProductStats();
   return (
     <section className="relative overflow-hidden pt-12 pb-24 md:pt-20 md:pb-32 bg-slate-50 dark:bg-obsidian bg-grid-pattern transition-colors duration-300">
       {/* Background Radial Glow Effects */}
@@ -103,8 +99,8 @@ export default function BrandHero() {
                 <Download className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-sm font-bold text-slate-900 dark:text-white block">3,000+ Downloads</span>
-                <span className="text-xs text-slate-500 dark:text-gray-400">Trusted across DevOps</span>
+                <span className="text-sm font-bold text-slate-900 dark:text-white block">{totalDownloads || "7,982"} Downloads</span>
+                <span className="text-xs text-slate-500 dark:text-gray-400">NPM & VS Code Marketplace</span>
               </div>
             </div>
           </div>

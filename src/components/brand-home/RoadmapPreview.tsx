@@ -1,18 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { Rocket, Sparkles, Send, CheckCircle2, ArrowRight, Clock, ShieldAlert, Cpu, Layers } from "lucide-react";
+import { Rocket, Sparkles, Send, ArrowRight, Clock, ShieldAlert, Cpu, Layers } from "lucide-react";
 
 export default function RoadmapPreview() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
   const upcomingProducts = [
     {
       name: "StrataMetriq Form Builder & Governance Gateway",
       tagline: "Turnkey multi-step enterprise form studio & high-throughput API rate-limiting proxy.",
-      status: "Q3 2026 Launch",
+      status: "Q1 2027 Launch",
       category: "Turnkey UI & SaaS",
       icon: <Layers className="w-5 h-5 text-neon-cyan" />,
     },
@@ -26,19 +23,11 @@ export default function RoadmapPreview() {
     {
       name: "StrataMetriq AI SDK & Prompt Auditor",
       tagline: "Deterministic structured JSON guardrails and zero-exfiltration local LLM safety validator.",
-      status: "Q4 2026 Launch",
+      status: "Q3 2027 Launch",
       category: "DevSecOps & IDE",
       icon: <ShieldAlert className="w-5 h-5 text-electric-400" />,
     },
   ];
-
-  const handleJoin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setSubmitted(true);
-      setEmail("");
-    }
-  };
 
   return (
     <section className="py-20 bg-slate-50 dark:bg-obsidian-900/60 border-t border-b border-slate-200 dark:border-glass relative overflow-hidden transition-colors duration-300">

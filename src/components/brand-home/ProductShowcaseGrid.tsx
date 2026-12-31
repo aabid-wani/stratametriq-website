@@ -18,6 +18,7 @@ import {
   Zap
 } from "lucide-react";
 import { STRATAMETRIQ_PRODUCTS, StratametriqProduct } from "@/config/products";
+import { resolveProductStats, useLiveProductStats } from "@/lib/useLiveProductStats";
 import { ProductFilterCategory } from "./CategoryFilterPills";
 
 interface ProductShowcaseGridProps {
@@ -27,6 +28,7 @@ interface ProductShowcaseGridProps {
 
 export default function ProductShowcaseGrid({ activeCategory, onOpenDemo }: ProductShowcaseGridProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const liveStats = useLiveProductStats();
 
   const filteredProducts = activeCategory === "All"
     ? STRATAMETRIQ_PRODUCTS
@@ -61,7 +63,9 @@ export default function ProductShowcaseGrid({ activeCategory, onOpenDemo }: Prod
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProducts.map((product) => (
+          {filteredProducts.map((product) => {
+            const { badge, downloadsCount } = resolveProductStats(product, liveStats);
+            return (
             <div
               key={product.id}
               className={`rounded-3xl p-7 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group ${
@@ -82,7 +86,7 @@ export default function ProductShowcaseGrid({ activeCategory, onOpenDemo }: Prod
                   <div className="flex flex-col items-end space-y-1">
                     <div className="flex items-center space-x-2">
                       <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 dark:bg-white/5 dark:text-gray-300 dark:border-glass">
-                        {product.badge}
+                        {badge}
                       </span>
                       <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
                         product.status === "Live"
@@ -92,10 +96,10 @@ export default function ProductShowcaseGrid({ activeCategory, onOpenDemo }: Prod
                         ● {product.status}
                       </span>
                     </div>
-                    {product.downloadsCount && (
+                    {downloadsCount && (
                       <span className="text-[11px] text-slate-500 dark:text-gray-400 flex items-center font-mono">
                         <Download className="w-3 h-3 mr-1 text-electric-600 dark:text-neon-cyan" />
-                        {product.downloadsCount} installs
+                        {downloadsCount} installs
                       </span>
                     )}
                   </div>
@@ -180,7 +184,8 @@ export default function ProductShowcaseGrid({ activeCategory, onOpenDemo }: Prod
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

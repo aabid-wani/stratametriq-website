@@ -1,12 +1,40 @@
 "use client";
 
 import React, { useState } from "react";
-import { History, Box, Send, FileCode2, ShieldCheck, Terminal, Webcam, Code, Download, Wrench } from "lucide-react";
+import { History, Box, Send, FileCode2, ShieldCheck, Terminal, Webcam, Download, Wrench } from "lucide-react";
 
 export default function ChangelogPage() {
   const [filter, setFilter] = useState("All");
 
   const changelogData = [
+    {
+      version: "v1.20.0",
+      date: "December 31, 2026",
+      product: "ID Card Designer",
+      icon: <Box className="w-6 h-6 text-neon-cyan" />,
+      features: [
+        {
+          type: "Changed",
+          text: "Lightweight Core Dashboard (<IdCardManager />): Streamlined the dashboard around the fast 3-step core workflow (Import Data → Design Card → Batch PDF/ZIP Export) and removed non-core internal workspace overhead."
+        },
+        {
+          type: "Added",
+          text: "Mobile + Desktop Responsive UI: Added a dedicated 3-tab mobile/tablet Studio switcher (Presets & Tools | Canvas | Inspector) at <= 1024px, touch-action: none canvas element dragging, stacking Stage + Batch Print grids, and 1-column modal forms on small screens."
+        },
+        {
+          type: "Changed",
+          text: "~48% Smaller Package Footprint: Trimmed heavy optional dependencies, shrinking dist/index.es.js from ~1.99 MB to ~1.04 MB (184.81 kB gzip) and dist/index.js from ~1.21 MB to ~645 KB."
+        },
+        {
+          type: "Changed",
+          text: "Standard .json Workspace Backups: Project backups now export cleanly as .json while continuing to accept both .json and legacy .stmq backup files on restore."
+        },
+        {
+          type: "Fixed",
+          text: "Webcam Capture & Version History: Fixed the double-mirrored captured photo preview in <WebcamCaptureModal />, fixed in-place array sorting during render in <VersionHistoryModal />, and capped stored template versions to the latest 12 snapshots per category."
+        }
+      ]
+    },
     {
       version: "v1.11.0",
       date: "September 02, 2026",
@@ -362,18 +390,6 @@ export default function ChangelogPage() {
       ]
     },
     {
-      version: "v1.4.4",
-      date: "July 29, 2026",
-      product: "Architecture Intelligence",
-      icon: <ShieldCheck className="w-6 h-6 text-neon-emerald" />,
-      features: [
-        { type: "Added", text: "Full-Stack Enterprise Polyglot Support: Native AST parsing for Python, Java, Kotlin, Go, C#, and more." },
-        { type: "Added", text: "Cross-Stack Vertical Flow Tracing: Traces frontend API calls directly into backend framework endpoints." },
-        { type: "Changed", text: "Improved DFS cycle detection algorithm for circular dependency detection." },
-        { type: "Fixed", text: "Resolved a false positive in the secret detection engine for variables ending in _URL." }
-      ]
-    },
-    {
       version: "v1.5.1",
       date: "August 3, 2026",
       product: "ID Card Designer",
@@ -383,6 +399,18 @@ export default function ChangelogPage() {
         { type: "Added", text: "API Documentation: Documented the standalone <IdCardDesigner /> props and all available lifecycle events." },
         { type: "Added", text: "Market Comparisons: Expanded the FAQ section to include direct capability comparisons against Canva and enterprise desktop software." },
         { type: "Changed", text: "Added repository and bugs tracking links to package.json for better NPM discoverability." }
+      ]
+    },
+    {
+      version: "v1.4.4",
+      date: "July 29, 2026",
+      product: "Architecture Intelligence",
+      icon: <ShieldCheck className="w-6 h-6 text-neon-emerald" />,
+      features: [
+        { type: "Added", text: "Full-Stack Enterprise Polyglot Support: Native AST parsing for Python, Java, Kotlin, Go, C#, and more." },
+        { type: "Added", text: "Cross-Stack Vertical Flow Tracing: Traces frontend API calls directly into backend framework endpoints." },
+        { type: "Changed", text: "Improved DFS cycle detection algorithm for circular dependency detection." },
+        { type: "Fixed", text: "Resolved a false positive in the secret detection engine for variables ending in _URL." }
       ]
     },
     {

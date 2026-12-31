@@ -4,11 +4,13 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Search, Sparkles, ShieldCheck, Layout, Cpu, Download, ArrowRight, CheckCircle2 } from "lucide-react";
 import { STRATAMETRIQ_PRODUCTS } from "@/config/products";
+import { resolveProductStats, useLiveProductStats } from "@/lib/useLiveProductStats";
 import { ProductFilterCategory } from "@/components/brand-home/CategoryFilterPills";
 
 export default function AllProductsHub() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ProductFilterCategory>("All");
+  const liveStats = useLiveProductStats();
 
   const categories: ProductFilterCategory[] = ["All", "DevSecOps & IDE", "Turnkey UI & PDF", "AI & Runtime"];
 
@@ -84,7 +86,9 @@ export default function AllProductsHub() {
 
       {/* Products Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredProducts.map((product) => (
+        {filteredProducts.map((product) => {
+          const { badge, downloadsCount } = resolveProductStats(product, liveStats);
+          return (
           <div
             key={product.id}
             className="rounded-3xl p-7 bg-white dark:bg-obsidian-800/60 hover:bg-slate-50 dark:hover:bg-obsidian-800/90 border border-slate-200 dark:border-glass hover:border-slate-300 dark:hover:border-glass-hover shadow-sm dark:shadow-glass transition-all flex flex-col justify-between group"
@@ -94,15 +98,23 @@ export default function AllProductsHub() {
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-glass shadow-sm dark:shadow-md group-hover:scale-110 transition-transform">
                   {getIcon(product.iconName)}
                 </div>
-                <div className="flex items-center space-x-2">
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-gray-300 font-mono">
-                    {product.badge}
-                  </span>
-                  <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold uppercase ${
-                    product.status === "Live" ? "bg-emerald-50 text-emerald-600 dark:bg-neon-emerald/20 dark:text-neon-emerald" : "bg-amber-50 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400"
-                  }`}>
-                    ● {product.status}
-                  </span>
+                <div className="flex flex-col items-end space-y-1">
+                  <div className="flex items-center space-x-2">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-gray-300 font-mono">
+                      {badge}
+                    </span>
+                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold uppercase ${
+                      product.status === "Live" ? "bg-emerald-50 text-emerald-600 dark:bg-neon-emerald/20 dark:text-neon-emerald" : "bg-amber-50 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400"
+                    }`}>
+                      ● {product.status}
+                    </span>
+                  </div>
+                  {downloadsCount && (
+                    <span className="text-[11px] text-slate-500 dark:text-gray-400 flex items-center font-mono">
+                      <Download className="w-3 h-3 mr-1 text-electric-600 dark:text-neon-cyan" />
+                      {downloadsCount} installs
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -135,7 +147,8 @@ export default function AllProductsHub() {
               </Link>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Comparison Overview Table */}
@@ -156,7 +169,9 @@ export default function AllProductsHub() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-glass text-slate-600 dark:text-gray-300">
-              {STRATAMETRIQ_PRODUCTS.map((p) => (
+              {STRATAMETRIQ_PRODUCTS.map((p) => {
+                const { badge } = resolveProductStats(p, liveStats);
+                return (
                 <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
                   <td className="p-4 font-bold text-slate-900 dark:text-white">
                     <Link href={p.href} className="hover:text-electric-600 dark:hover:text-electric-400">
@@ -166,7 +181,7 @@ export default function AllProductsHub() {
                   <td className="p-4">{p.category}</td>
                   <td className="p-4 font-mono text-electric-600 dark:text-electric-400">{p.installCommand || "N/A"}</td>
                   <td className="p-4">
-                    <span className="font-mono font-bold mr-1">{p.badge}</span>
+                    <span className="font-mono font-bold mr-1">{badge}</span>
                     <span className={p.status === "Live" ? "text-emerald-600 dark:text-neon-emerald font-semibold" : "text-amber-600 dark:text-amber-400 font-semibold"}>
                       ({p.status})
                     </span>
@@ -178,7 +193,8 @@ export default function AllProductsHub() {
                   </td>
                   <td className="p-4 font-semibold">{p.pricingSummary.community} / {p.pricingSummary.pro}</td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
